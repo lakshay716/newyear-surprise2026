@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>New Year Surprise 💫</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background-image: url("https://i.pinimg.com/1200x/03/cf/74/03cf7419e7fa8c3983938d6760ae2652.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Comic Sans MS', cursive;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    max-width: 760px;
+    padding: 35px;
+    background: rgba(0, 0, 0, 0.58);
+    border-radius: 22px;
+}
+
+.message {
+    font-size: 26px;
+    min-height: 110px;
+    margin-bottom: 20px;
+}
+
+.word {
+    opacity: 0;
+    animation: fade 0.5s forwards;
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+img {
+    display: none;
+    width: 280px;
+    margin: 22px auto;
+    border-radius: 22px;
+    box-shadow: 0 0 18px rgba(255,255,255,0.35);
+}
+
+.helper-text {
+    display: none;
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #ffd966;
+}
+
+button {
+    display: none;
+    padding: 14px 36px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: #ffcc00;
+    color: #000;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="message" id="text"></div>
+    <img id="image">
+
+    <div class="helper-text" id="helperText">
+        press the button please
+    </div>
+
+    <button id="btn" onclick="finalPart()">I’m Ready 🙈</button>
+</div>
+
+<script>
+const steps = [
+    {
+        text: "I genuinely want to apologize for all the mistakes that I have done",
+        img: "https://i.pinimg.com/736x/0d/ce/2e/0dce2ed6e25db4ffed7159216cbf2704.jpg"
+    },
+    {
+        text: "The intention was never to hurt you, but I know I did, so please forgive me",
+        img: "https://i.pinimg.com/736x/cf/63/df/cf63dfb0955305f86fd4d8dec0508004.jpg"
+    },
+    {
+        text: "This QR was meant to make you smile and I hope it did <3",
+        img: null
+    }
+];
+
+const finalSteps = [
+    {
+        text: "You matter so much to me that everyday feels incomplete with you",
+        img: "https://i.pinimg.com/736x/85/57/06/855706487290674c2c10a6f84ef035ef.jpg"
+    },
+    {
+        text: "I have prayed to step into every day of every new year with you, because without you, who am I really?",
+        img: "https://i.pinimg.com/736x/bf/8e/88/bf8e883b1e78ad8b05790cbef4a95283.jpg"
+    },
+    {
+        text: "KANNU JI has blessed me with YOU so can't afford to lose you, please?",
+        img: "https://i.pinimg.com/736x/32/52/f4/3252f46cd339b0948dbd95f337194b81.jpg"
+    },
+    {
+        text: "This is how LIFE HAS BEEN since the day YOU entered into it ❤️",
+        img: "https://i.pinimg.com/736x/1c/c0/ad/1cc0add2fb8528c8e93f0923987ab2d2.jpg"
+    },
+    {
+        text: "HAPPIEESSSTT HAPPPIIIESSST NEWW YEARR TO MY KITNE PHOOOL DEKHE MAINE, TERE JAISA KOI MEHKAA HI NAHI ❤️",
+        img: "https://i.pinimg.com/736x/dd/9d/66/dd9d6620c9fa03b2744ca2539b2d733a.jpg"
+    }
+];
+
+let index = 0;
+
+function showMessage(stepList, callback) {
+    const msg = stepList[index];
+    const textDiv = document.getElementById("text");
+    const img = document.getElementById("image");
+
+    textDiv.innerHTML = "";
+    img.style.display = "none";
+
+    const words = msg.text.split(" ");
+    words.forEach((word, i) => {
+        const span = document.createElement("span");
+        span.className = "word";
+        span.style.animationDelay = `${i * 0.38}s`;
+        span.textContent = word + " ";
+        textDiv.appendChild(span);
+    });
+
+    const totalTime = words.length * 380 + 600;
+
+    setTimeout(() => {
+        if (msg.img) {
+            img.src = msg.img;
+            img.style.display = "block";
+        }
+        index++;
+        if (index < stepList.length) {
+            setTimeout(() => showMessage(stepList, callback), 3500);
+        } else if (callback) {
+            callback();
+        }
+    }, totalTime);
+}
+
+function finalPart() {
+    document.getElementById("btn").style.display = "none";
+    document.getElementById("helperText").style.display = "none";
+    index = 0;
+    showMessage(finalSteps);
+}
+
+showMessage(steps, () => {
+    document.getElementById("helperText").style.display = "block";
+    document.getElementById("btn").style.display = "inline-block";
+});
+</script>
+
+</body>
+</html>
